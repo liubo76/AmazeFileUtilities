@@ -10,6 +10,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -33,7 +35,7 @@ jobs:
 
       # ========== 可选：Release 签名配置 ==========
       - name: Prepare signing keystore for release
-        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
+        if: ${{secrets.KEYSTORE_BASE64 != ''}}
         run: |
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > keystore.jks
           echo "storeFile=keystore.jks" >> local.properties
