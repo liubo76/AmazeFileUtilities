@@ -11,7 +11,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      HAS_KEYSTORE: ${{ secrets.KEYSTORE_BASE64 != '' }}
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -35,7 +35,7 @@ jobs:
 
       # ========== 可选：Release 签名配置 ==========
       - name: Prepare signing keystore for release
-        if: ${{secrets.KEYSTORE_BASE64 != ''}}
+        if: env.HAS_KEYSTORE == 'true'
         run: |
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > keystore.jks
           echo "storeFile=keystore.jks" >> local.properties
@@ -47,7 +47,7 @@ jobs:
         run: ./gradlew :app:assembleDebug
 
       - name: Gradle assembleRelease
-        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
+        if: env.HAS_KEYSTORE == 'true'
         run: ./gradlew :app:assembleRelease
 
       - name: Find all APKs for debug
