@@ -51,11 +51,19 @@ jobs:
       - name: Find all APKs for debug
         run: find . -name "*.apk"
 
-      - name: Upload Debug APK
+      - name: Upload fdroid debug apk
         uses: actions/upload-artifact@v4
         with:
-          name: amaze-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: amaze-fdroid-debug-apk
+          path: app/build/outputs/apk/fdroid/debug/*.apk
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Upload play debug apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: amaze-play-debug-apk
+          path: app/build/outputs/apk/play/debug/*.apk
           retention-days: 30
           if-no-files-found: warn
 
@@ -64,6 +72,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: amaze-release-apk
-          path: app/build/outputs/apk/release/*.apk
+          path: app/build/outputs/apk/*/release/*.apk
           retention-days: 30
           if-no-files-found: warn
